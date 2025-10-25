@@ -1,0 +1,133 @@
+{
+  "name": "Daily Motivation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 18
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -352,
+        -16
+      ],
+      "id": "3837a1b3-0bc8-4564-85e8-c783ed3ec242",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://zenquotes.io/api/random",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -112,
+        -16
+      ],
+      "id": "b6ac3f90-9076-4cc3-82d7-9fbe67ecfcb2",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fdd07316-2e15-453d-b0a2-b33df2e2d640",
+              "name": "message",
+              "value": "=\"{{$json[\"q\"]}}\" — {{$json[\"a\"]}}\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        160,
+        -16
+      ],
+      "id": "c99c9545-0772-4f5b-a971-2d3af5c8a5c6",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fromEmail": "sanky6311@gmail.com",
+        "toEmail": "sankalpkulk06@gmail.com",
+        "subject": "Your Daily Quote ✨",
+        "emailFormat": "text",
+        "text": "=The quote of the day is:\n\n {{ $json.message }}\n\nHave a nice day!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        368,
+        -16
+      ],
+      "id": "67347250-17a4-4b3b-ac08-be82c9e97aa2",
+      "name": "Send email",
+      "webhookId": "1b331f83-f110-4f15-8b03-812b823aefd6",
+      "credentials": {
+        "smtp": {
+          "id": "5pv9WaPBddGS9BhQ",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00e445cc-045c-46ad-ac8c-c10d17cdeaee",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "18511118834fffbeb08f43e08e89324870cf50b905bf56e860283eadefd05424"
+  },
+  "id": "HH7wG8kYRX6x07b0",
+  "tags": []
+}
